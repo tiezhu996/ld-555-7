@@ -1,6 +1,6 @@
 const DB_NAME = 'ggarena-db';
-const DB_VERSION = 1;
-const STORES = ['teams', 'tournaments', 'players', 'matches'] as const;
+const DB_VERSION = 2;
+const STORES = ['teams', 'tournaments', 'players', 'matches', 'challenges'] as const;
 
 type StoreName = (typeof STORES)[number];
 
@@ -12,13 +12,17 @@ function openDatabase(): Promise<IDBDatabase> {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
     request.onerror = () => reject(request.error);
     request.onsuccess = () => resolve(request.result);
-    request.onupgradeneeded = () => {
+    request.onupgradeneeded = (event) => {
       const db = request.result;
+      const oldVersion = (event as IDBVersionChangeEvent).oldVersion;
       STORES.forEach((storeName) => {
         if (!db.objectStoreNames.contains(storeName)) {
           db.createObjectStore(storeName, { keyPath: 'id' });
         }
       });
+      if (oldVersion < 2 && !db.objectStoreNames.contains('challenges')) {
+        db.createObjectStore('challenges', { keyPath: 'id' });
+      }
     };
   });
   return dbPromise;

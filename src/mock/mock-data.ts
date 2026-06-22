@@ -1,4 +1,5 @@
-import { GameTitle, PlayerRank, TournamentFormat, TournamentStatus } from '../constants/enums';
+import { ChallengeStatus, GameTitle, PlayerRank, TournamentFormat, TournamentStatus } from '../constants/enums';
+import type { Challenge } from '../types/challenge';
 import type { Match } from '../types/match';
 import type { Player } from '../types/player';
 import type { Team } from '../types/team';
@@ -54,4 +55,12 @@ export const mockMatches: Match[] = [
   { id: 'm-08', tournamentId: 'tour-08', teamA: 'team-04', teamB: 'team-08', score: { a: 1, b: 2 }, winner: 'team-08', playedAt: '2026-05-24T21:00:00.000Z', mvp: 'p-08' },
   { id: 'm-09', tournamentId: 'tour-09', teamA: 'team-02', teamB: 'team-09', score: { a: 2, b: 0 }, winner: 'team-02', playedAt: '2026-05-15T20:00:00.000Z', mvp: 'p-02' },
   { id: 'm-10', tournamentId: 'tour-10', teamA: 'team-05', teamB: 'team-10', score: { a: 68, b: 54 }, winner: 'team-05', playedAt: '2026-05-02T22:00:00.000Z', mvp: 'p-05' },
+];
+
+export const mockChallenges: Challenge[] = [
+  { id: 'ch-01', title: '周末约战，求稳队接', game: GameTitle.CSGO, issuerTeamId: 'team-01', acceptorTeamId: 'team-07', status: ChallengeStatus.CONFIRMED, description: 'BO3 标准地图池，希望找个配合好的队伍练手。', reward: '胜者获得训练房周卡', preferredTime: '2026-06-23T20:00:00.000Z', createdAt: '2026-06-20T10:00:00.000Z', confirmedAt: '2026-06-21T14:30:00.000Z', result: null },
+  { id: 'ch-02', title: '新阵容磨合训练赛', game: GameTitle.VALORANT, issuerTeamId: 'team-02', acceptorTeamId: null, status: ChallengeStatus.PENDING, description: '我们刚换了新阵容，想找强度适中的队伍打训练赛。', reward: '复盘交流', preferredTime: '2026-06-24T19:00:00.000Z', createdAt: '2026-06-21T09:00:00.000Z', confirmedAt: null, result: null },
+  { id: 'ch-03', title: '高分段对抗赛', game: GameTitle.LOL, issuerTeamId: 'team-03', acceptorTeamId: 'team-06', status: ChallengeStatus.CONFIRMED, description: '峡谷之巅钻一以上，找同水平队伍切磋。', reward: '500元红包', preferredTime: '2026-06-22T21:00:00.000Z', createdAt: '2026-06-19T16:00:00.000Z', confirmedAt: '2026-06-20T11:00:00.000Z', result: null },
+  { id: 'ch-04', title: '辅助位专项训练', game: GameTitle.DOTA2, issuerTeamId: 'team-04', acceptorTeamId: null, status: ChallengeStatus.PENDING, description: '我们的四号位需要专项训练，希望找个游走型四号位强的队伍。', reward: '教练复盘1小时', preferredTime: '2026-06-25T20:00:00.000Z', createdAt: '2026-06-22T08:00:00.000Z', confirmedAt: null, result: null },
+  { id: 'ch-05', title: '吃鸡战队约战', game: GameTitle.PUBG, issuerTeamId: 'team-05', acceptorTeamId: null, status: ChallengeStatus.PENDING, description: 'FPP 四排，职业训练赛强度，希望找配合默契的队伍。', reward: '直播联动机会', preferredTime: '2026-06-26T19:30:00.000Z', createdAt: '2026-06-22T12:00:00.000Z', confirmedAt: null, result: null },
 ];

@@ -37,7 +37,19 @@ export const PlayerRank = {
 
 export type PlayerRank = (typeof PlayerRank)[keyof typeof PlayerRank];
 
+export const ChallengeStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  CONFIRMED: 'CONFIRMED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  FINISHED: 'FINISHED',
+  CANCELLED: 'CANCELLED',
+} as const;
+
+export type ChallengeStatus = (typeof ChallengeStatus)[keyof typeof ChallengeStatus];
+
 export const gameTitleOptions = Object.values(GameTitle);
 export const tournamentFormatOptions = Object.values(TournamentFormat);
 export const tournamentStatusOptions = Object.values(TournamentStatus);
 export const playerRankOptions = Object.values(PlayerRank);
+export const challengeStatusOptions = Object.values(ChallengeStatus);

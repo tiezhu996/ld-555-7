@@ -1,10 +1,11 @@
-import { Bell, Gamepad2 } from 'lucide-react';
+import { Bell, Gamepad2, Swords } from 'lucide-react';
 import { useEffect } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { ThemeToggle } from './components/common/ThemeToggle';
 import { ToastHost } from './components/common/ToastHost';
 import { useWebSocket } from './hooks/useWebSocket';
 import { seedDatabase } from './mock/seed';
+import { useChallengeStore } from './stores/challengeStore';
 import { useChatStore } from './stores/chatStore';
 import { useMatchStore } from './stores/matchStore';
 import { usePlayerStore } from './stores/playerStore';
@@ -14,6 +15,7 @@ import { useTournamentStore } from './stores/tournamentStore';
 const navItems = [
   { to: '/', label: '首页' },
   { to: '/tournaments', label: '赛事' },
+  { to: '/challenges', label: '约战' },
   { to: '/teams', label: '战队' },
   { to: '/leaderboard', label: '排行' },
   { to: '/profile', label: '我的' },
@@ -31,6 +33,7 @@ export function App() {
         useTournamentStore.getState().loadTournaments(),
         usePlayerStore.getState().loadPlayers(),
         useMatchStore.getState().loadMatches(),
+        useChallengeStore.getState().loadChallenges(),
       ]);
     });
   }, []);

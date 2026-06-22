@@ -1,4 +1,5 @@
 import { createElement } from 'react';
+import { ChallengeSquare } from '../pages/ChallengeSquare';
 import { CreateTournament } from '../pages/CreateTournament';
 import { Home } from '../pages/Home';
 import { Leaderboard } from '../pages/Leaderboard';
@@ -15,6 +16,7 @@ export const routes = [
   { path: '/tournaments/:id', element: createElement(TournamentDetail) },
   { path: '/teams', element: createElement(Teams) },
   { path: '/teams/:id', element: createElement(TeamDetail) },
+  { path: '/challenges', element: createElement(ChallengeSquare) },
   { path: '/profile', element: createElement(Profile) },
   { path: '/leaderboard', element: createElement(Leaderboard) },
 ];

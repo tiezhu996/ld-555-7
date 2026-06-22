@@ -1,7 +1,10 @@
 import { useParams } from 'react-router-dom';
+import { ChallengeCard } from '../components/common/ChallengeCard';
 import { EmptyState } from '../components/common/EmptyState';
 import { GameTag } from '../components/common/GameTag';
 import { PlayerBadge } from '../components/common/PlayerBadge';
+import { ChallengeStatus } from '../constants/enums';
+import { useChallenge } from '../hooks/useChallenge';
 import { usePlayer } from '../hooks/usePlayer';
 import { useTeam } from '../hooks/useTeam';
 import { useMatchStore } from '../stores/matchStore';
@@ -12,12 +15,17 @@ export function TeamDetail() {
   const { id } = useParams();
   const { teams, updateTeam } = useTeam();
   const { players } = usePlayer();
+  const { challenges } = useChallenge();
   const matches = useMatchStore((state) => state.matches);
   const tournaments = useTournamentStore((state) => state.tournaments);
   const team = teams.find((item) => item.id === id);
   if (!team) return <div className="page"><EmptyState title="战队不存在" detail="请返回战队广场重新选择。" /></div>;
   const members = players.filter((player) => team.members.includes(player.id));
   const history = tournaments.filter((item) => item.teams.includes(team.id));
+  const teamChallenges = challenges.filter((c) =>
+    (c.issuerTeamId === team.id || c.acceptorTeamId === team.id) &&
+    c.status === ChallengeStatus.CONFIRMED
+  );
 
   return (
     <div className="page detail-page">
@@ -27,6 +35,21 @@ export function TeamDetail() {
         <button className="button button--primary" onClick={() => void updateTeam({ ...team, members: Array.from(new Set([...team.members, 'p-01'])) })}>加入战队</button>
       </section>
       <section className="panel"><h2>队员列表</h2><div className="player-list">{members.map((player) => <PlayerBadge key={player.id} player={player} />)}</div></section>
+      {teamChallenges.length > 0 && (
+        <section className="panel">
+          <h2>已确认约战</h2>
+          <div className="tournament-grid">
+            {teamChallenges.map((challenge) => (
+              <ChallengeCard
+                key={challenge.id}
+                challenge={challenge}
+                issuerTeam={teams.find((t) => t.id === challenge.issuerTeamId)}
+                acceptorTeam={teams.find((t) => t.id === challenge.acceptorTeamId)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
       <section className="timeline"><h2>赛事参与历史</h2>{history.map((item) => <div className="timeline-item" key={item.id}>{item.name}<span>{item.status}</span></div>)}</section>
       <section className="timeline"><h2>对局记录</h2>{matches.filter((match) => match.teamA === team.id || match.teamB === team.id).map((match) => <div className="timeline-item" key={match.id}>{match.teamA} vs {match.teamB}<strong>{match.score.a}:{match.score.b}</strong></div>)}</section>
     </div>
